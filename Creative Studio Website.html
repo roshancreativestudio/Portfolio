@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROSHAN — Photographer, Cinematographer & Creative Director</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        olive: {
+                            950: '#0B0F0C',
+                            900: '#0F1511',
+                            800: '#172019',
+                            700: '#212D24',
+                            600: '#2E3D31',
+                            500: '#435647',
+                            400: '#647D6A',
+                            300: '#84A98C',
+                            200: '#A3B18A',
+                        },
+                        brand: {
+                            yellow: '#FACC15',
+                            gold: '#EAB308',
+                            pastelBlue: '#7DD3FC',
+                            softBlue: '#93C5FD',
+                        }
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        syne: ['Syne', 'sans-serif'],
+                        autography: ['Caveat', 'cursive']
+                    },
+                    animation: {
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-8px) rotate(1deg)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '0.6', filter: 'drop-shadow(0 0 15px rgba(250, 204, 21, 0.4))' },
+                            '50%': { opacity: '1', filter: 'drop-shadow(0 0 30px rgba(125, 211, 252, 0.7))' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F1511;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2E3D31;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FACC15;
+        }
+
+        .text-glow-yellow {
+            text-shadow: 0 0 20px rgba(250, 204, 21, 0.5);
+        }
+        .text-glow-blue {
+            text-shadow: 0 0 20px rgba(125, 211, 252, 0.5);
+        }
+        .glass-card {
+            background: rgba(23, 32, 25, 0.85);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(132, 169, 140, 0.2);
+        }
+        .glass-card:hover {
+            border-color: rgba(250, 204, 21, 0.45);
+        }
+        
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .cursor-blink {
+            display: inline-block;
+            width: 3px;
+            background-color: #FACC15;
+            animation: blink 0.8s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .nav-link.active {
+            color: #FACC15;
+            border-bottom: 2px solid #FACC15;
+        }
+    </style>
+</head>
+<body class="bg-olive-950 text-white font-poppins antialiased selection:bg-brand-yellow selection:text-olive-950 overflow-x-hidden">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 glass-card bg-olive-950/90 border-b border-olive-700/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Name -->
+            <a href="#hero" class="flex items-center gap-2 group">
+                <span class="font-syne text-3xl font-extrabold tracking-widest text-white group-hover:text-brand-yellow transition-colors">
+                    ROSHAN<span class="text-brand-yellow font-autography text-4xl ml-1">.</span>
+                </span>
+                <span class="hidden sm:inline-block text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-olive-800 text-olive-300 border border-olive-700">
+                    Creative Studio
+                </span>
+            </a>
+
+            <!-- Desktop Navigation Menu -->
+            <nav class="hidden md:flex items-center space-x-1 lg:space-x-6 text-sm font-medium" id="navbar">
+                <a href="#speciality" class="nav-link text-gray-300 hover:text-brand-yellow transition-colors py-2 px-3">Speciality</a>
+                <a href="#portfolio" class="nav-link text-gray-300 hover:text-brand-yellow transition-colors py-2 px-3">Portfolio</a>
+                <a href="#projects" class="nav-link text-gray-300 hover:text-brand-yellow transition-colors py-2 px-3">Our Projects</a>
+                <a href="#whyme" class="nav-link text-gray-300 hover:text-brand-yellow transition-colors py-2 px-3">Why Me</a>
+                <a href="#popular" class="nav-link text-gray-300 hover:text-brand-yellow transition-colors py-2 px-3">Spotlight</a>
+                <a href="#testimonials" class="nav-link text-gray-300 hover:text-brand-yellow transition-colors py-2 px-3">Reviews</a>
+                <a href="#docs" class="nav-link text-gray-300 hover:text-brand-yellow transition-colors py-2 px-3">Workflow</a>
+            </nav>
+
+            <!-- Call to Action Button & Mobile Menu Toggle -->
+            <div class="flex items-center gap-3">
+                <button onclick="openBookingModal()" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-brand-yellow to-yellow-500 text-olive-950 font-bold px-5 py-2.5 rounded-full hover:shadow-lg hover:shadow-brand-yellow/20 transition-all transform hover:-translate-y-0.5 text-sm cursor-pointer">
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                    <span>Let's Talk</span>
+                </button>
+                
+                <button id="mobileMenuBtn" class="md:hidden text-2xl text-white hover:text-brand-yellow focus:outline-none p-2" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars-staggered" id="menuIcon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-olive-900/95 border-b border-olive-700 px-6 py-6 space-y-4 shadow-2xl transition-all">
+            <a href="#speciality" class="mobile-link block text-lg font-medium text-gray-200 hover:text-brand-yellow">Speciality</a>
+            <a href="#portfolio" class="mobile-link block text-lg font-medium text-gray-200 hover:text-brand-yellow">Portfolio</a>
+            <a href="#projects" class="mobile-link block text-lg font-medium text-gray-200 hover:text-brand-yellow">Our Projects</a>
+            <a href="#whyme" class="mobile-link block text-lg font-medium text-gray-200 hover:text-brand-yellow">Why Me</a>
+            <a href="#popular" class="mobile-link block text-lg font-medium text-gray-200 hover:text-brand-yellow">Spotlight</a>
+            <a href="#testimonials" class="mobile-link block text-lg font-medium text-gray-200 hover:text-brand-yellow">Reviews</a>
+            <a href="#docs" class="mobile-link block text-lg font-medium text-gray-200 hover:text-brand-yellow">Documentation</a>
+            <button onclick="openBookingModal(); closeMobileMenu();" class="w-full text-center bg-brand-yellow text-olive-950 font-bold py-3 rounded-xl mt-2 cursor-pointer">
+                Let's Work Together
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative min-h-screen pt-28 pb-16 flex items-center justify-center overflow-hidden bg-gradient-to-b from-olive-950 via-olive-900 to-olive-950">
+        <!-- Ambient Glowing Background Orbs -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-yellow/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-brand-pastelBlue/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
+            
+            <!-- FULL-SIZE SINGLE CAROUSEL TAB FRAME CONTAINER -->
+            <div class="relative w-full rounded-3xl glass-card border border-olive-600/40 shadow-2xl overflow-hidden p-6 sm:p-12 text-center my-auto">
+                
+                <!-- Mac-style Top Studio Window Header Bar -->
+                <div class="flex flex-wrap justify-between items-center bg-olive-950/90 backdrop-blur-md px-5 py-3 rounded-2xl border border-olive-700/60 text-xs mb-10 shadow-inner gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
+                        <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
+                        <span class="ml-2 font-mono text-gray-300 font-semibold tracking-wide">ROSHAN_STUDIO_HUB.v3 — MAIN STAGE</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-brand-pastelBlue font-mono text-xs hidden sm:inline"><i class="fa-solid fa-film mr-1"></i> Interactive Stage 01</span>
+                        <span class="text-brand-yellow font-mono text-xs animate-pulse font-bold">● LIVE STUDIO ACTIVE</span>
+                    </div>
+                </div>
+
+                <!-- Centered Hero Text Content -->
+                <div class="max-w-4xl mx-auto space-y-8 text-center py-4">
+                    <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-olive-800/80 border border-olive-600/50 text-brand-pastelBlue text-xs sm:text-sm font-medium tracking-wide">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brand-yellow animate-ping"></span>
+                        <span>Available for Global Directorial &amp; Production Assignments</span>
+                    </div>
+
+                    <!-- Typewriter Title -->
+                    <h1 class="text-4xl sm:text-6xl xl:text-7xl font-syne font-extrabold tracking-tight text-white leading-tight min-h-[120px] sm:min-h-[140px] flex flex-col justify-center items-center">
+                        <div>Hello, <span class="text-gray-300 font-light">I'm</span></div>
+                        <div class="mt-2">
+                            <span id="typewriter" class="text-brand-yellow text-glow-yellow font-syne border-b-4 border-brand-yellow inline-block"></span><span class="cursor-blink">&nbsp;</span>
+                        </div>
+                    </h1>
+
+                    <!-- Tagline Line -->
+                    <p class="text-brand-yellow/90 font-autography text-3xl sm:text-4xl tracking-wide max-w-2xl mx-auto">
+                        "Transforming raw emotions into high-art cinematic experiences."
+                    </p>
+
+                    <!-- Description Paragraph -->
+                    <p class="text-gray-300 text-sm sm:text-base md:text-lg max-w-2xl mx-auto font-light leading-relaxed">
+                        Crafting extraordinary visual stories with cutting-edge equipment, 8K cinema gear, and generative AI visual wizardry. Specialized in high-fashion shoots, luxury events, and music video direction.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
+                        <a href="#portfolio" class="bg-brand-yellow text-olive-950 font-bold px-8 py-3.5 rounded-full hover:bg-yellow-400 shadow-lg shadow-brand-yellow/20 transition-all transform hover:-translate-y-1 text-sm sm:text-base">
+                            <i class="fa-solid fa-clapperboard mr-2"></i>Explore My Work
+                        </a>
+                        <button onclick="downloadDeck()" class="bg-olive-800/90 hover:bg-olive-700 text-white font-medium px-7 py-3.5 rounded-full transition-all border border-olive-600/60 flex items-center gap-2 text-sm sm:text-base cursor-pointer">
+                            <i class="fa-solid fa-file-pdf text-brand-pastelBlue"></i>
+                            <span>Download Studio Deck</span>
+                        </button>
+                    </div>
+
+                    <!-- Quick Stats inside Tab Frame -->
+                    <div class="grid grid-cols-3 gap-6 pt-10 border-t border-olive-700/60 max-w-xl mx-auto mt-8">
+                        <div class="p-3 rounded-2xl bg-olive-950/40 border border-olive-800">
+                            <div class="font-syne text-3xl sm:text-4xl font-bold text-white">8+</div>
+                            <div class="text-[11px] text-gray-400 uppercase tracking-wider mt-1">Years Exp.</div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-olive-950/40 border border-olive-800">
+                            <div class="font-syne text-3xl sm:text-4xl font-bold text-brand-pastelBlue">150+</div>
+                            <div class="text-[11px] text-gray-400 uppercase tracking-wider mt-1">Projects</div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-olive-950/40 border border-olive-800">
+                            <div class="font-syne text-3xl sm:text-4xl font-bold text-brand-yellow">25+</div>
+                            <div class="text-[11px] text-gray-400 uppercase tracking-wider mt-1">Awards</div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- OUR SPECIALITY SECTION -->
+    <section id="speciality" class="py-24 bg-olive-900/50 border-t border-b border-olive-800/60 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="text-brand-yellow font-autography text-3xl font-bold">Unmatched Craftsmanship</span>
+                <h2 class="text-3xl sm:text-5xl font-syne font-bold text-white">Our Speciality</h2>
+                <div class="w-20 h-1 bg-brand-yellow mx-auto rounded-full"></div>
+                <p class="text-gray-400 text-sm sm:text-base pt-2">
+                    Combining traditional cinematic artistry with futuristic AI content tools to deliver breathtaking visuals across medium &amp; scale.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Speciality Card 1 -->
+                <div class="glass-card p-8 rounded-2xl hover:bg-olive-800/40 transition-all duration-300 group relative overflow-hidden">
+                    <div class="w-14 h-14 rounded-xl bg-brand-yellow/10 text-brand-yellow flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-camera-retro"></i>
+                    </div>
+                    <h3 class="text-xl font-syne font-bold text-white mb-3">Cinematic Photography</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        High-fashion portraits, commercial lookbooks, and luxury event captures framed with intentional dynamic range and color theory.
+                    </p>
+                </div>
+
+                <!-- Speciality Card 2 -->
+                <div class="glass-card p-8 rounded-2xl hover:bg-olive-800/40 transition-all duration-300 group relative overflow-hidden">
+                    <div class="w-14 h-14 rounded-xl bg-brand-pastelBlue/10 text-brand-pastelBlue flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-video"></i>
+                    </div>
+                    <h3 class="text-xl font-syne font-bold text-white mb-3">8K Video Direction</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        End-to-end cinematography for music videos, brand commercials, and narrative shorts featuring anamorphic glass &amp; fluid camera movements.
+                    </p>
+                </div>
+
+                <!-- Speciality Card 3 -->
+                <div class="glass-card p-8 rounded-2xl hover:bg-olive-800/40 transition-all duration-300 group relative overflow-hidden">
+                    <div class="w-14 h-14 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="text-xl font-syne font-bold text-white mb-3">AI Visual Generation</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Integrating generative AI concept art, surreal environments, and synthetic VFX into real-world video pipelines.
+                    </p>
+                </div>
+
+                <!-- Speciality Card 4 -->
+                <div class="glass-card p-8 rounded-2xl hover:bg-olive-800/40 transition-all duration-300 group relative overflow-hidden">
+                    <div class="w-14 h-14 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <h3 class="text-xl font-syne font-bold text-white mb-3">Post-Production &amp; Grading</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        DaVinci Resolve color grading, custom LUT design, sound design, and rhythm-matched precision editing.
+                    </p>
+                </div>
+
+                <!-- Speciality Card 5 -->
+                <div class="glass-card p-8 rounded-2xl hover:bg-olive-800/40 transition-all duration-300 group relative overflow-hidden">
+                    <div class="w-14 h-14 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h3 class="text-xl font-syne font-bold text-white mb-3">Creative Direction</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Moodboarding, storyboarding, set designing, and lighting design to sculpt cohesive visual brand identities.
+                    </p>
+                </div>
+
+                <!-- Speciality Card 6 -->
+                <div class="glass-card p-8 rounded-2xl hover:bg-olive-800/40 transition-all duration-300 group relative overflow-hidden">
+                    <div class="w-14 h-14 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-drum"></i>
+                    </div>
+                    <h3 class="text-xl font-syne font-bold text-white mb-3">Live Event Visuals</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Multi-cam live switching, concert documentary, and high-energy festival recap videos delivered under tight turnaround times.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO SECTION -->
+    <section id="portfolio" class="py-24 bg-olive-950 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                <span class="text-brand-yellow font-autography text-3xl font-bold">Curated Works</span>
+                <h2 class="text-3xl sm:text-5xl font-syne font-bold text-white">Interactive Portfolio</h2>
+                <div class="w-20 h-1 bg-brand-yellow mx-auto rounded-full"></div>
+                <p class="text-gray-400 text-sm sm:text-base">
+                    Explore high-resolution media across photography, cinema, and AI visuals. Filter by category to discover recent work.
+                </p>
+            </div>
+
+            <!-- Filter Buttons Navigation -->
+            <div class="flex flex-col md:flex-row items-center justify-center gap-3 mb-12">
+                <div class="flex overflow-x-auto no-scrollbar max-w-full p-2 bg-olive-900 border border-olive-700/80 rounded-2xl md:rounded-full space-x-2">
+                    <button class="filter-btn active px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 bg-brand-yellow text-olive-950 shadow-md cursor-pointer" data-filter="all">
+                        <i class="fa-solid fa-border-all mr-1.5"></i> All (<span id="count-all">12</span>)
+                    </button>
+                    <button class="filter-btn px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 text-gray-300 hover:text-white hover:bg-olive-800 cursor-pointer" data-filter="photos">
+                        <i class="fa-solid fa-camera mr-1.5"></i> Photos (<span id="count-photos">4</span>)
+                    </button>
+                    <button class="filter-btn px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 text-gray-300 hover:text-white hover:bg-olive-800 cursor-pointer" data-filter="videos">
+                        <i class="fa-solid fa-circle-play mr-1.5"></i> Videos (<span id="count-videos">4</span>)
+                    </button>
+                    <button class="filter-btn px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 text-gray-300 hover:text-white hover:bg-olive-800 cursor-pointer" data-filter="ai">
+                        <i class="fa-solid fa-robot mr-1.5"></i> AI Content (<span id="count-ai">4</span>)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Portfolio Grid Container -->
+            <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 transition-all duration-500">
+                <!-- Dynamic Portfolio items rendered via JS -->
+            </div>
+
+            <!-- See More Toggle Button -->
+            <div class="text-center mt-12">
+                <button id="seeMoreBtn" class="bg-olive-900 hover:bg-olive-800 text-white border border-olive-700 font-medium px-8 py-3 rounded-full transition-all inline-flex items-center gap-2 text-sm shadow-lg cursor-pointer">
+                    <span id="seeMoreText">Load Full Archive</span>
+                    <i class="fa-solid fa-arrow-down text-brand-yellow" id="seeMoreIcon"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR PROJECTS SECTION (Event Case Study) -->
+    <section id="projects" class="py-24 bg-olive-900/60 border-t border-b border-olive-800/80 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="text-brand-pastelBlue font-autography text-3xl font-bold">Case Study</span>
+                <h2 class="text-3xl sm:text-5xl font-syne font-bold text-white">Featured Production Project</h2>
+                <div class="w-20 h-1 bg-brand-pastelBlue mx-auto rounded-full"></div>
+                <p class="text-gray-400 text-sm sm:text-base">
+                    Comprehensive breakdown of a flagship multi-day music &amp; fashion event coverage.
+                </p>
+            </div>
+
+            <!-- Project Banner Card -->
+            <div class="glass-card rounded-3xl p-6 sm:p-10 border border-olive-700/80 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand-yellow/10 text-brand-yellow font-mono text-xs border border-brand-yellow/30">
+                            <i class="fa-solid fa-crown"></i>
+                            <span>FLAGSHIP EVENT • GRAND HORIZON FESTIVAL</span>
+                        </div>
+                        <h3 class="text-2xl sm:text-4xl font-syne font-bold text-white">
+                            3-Day International Fashion &amp; Music Festival
+                        </h3>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                            Complete visual architecture including 12-camera live broadcast feed, drone aerial mapping, stage lighting design, and daily high-energy recap edits delivered within 6 hours of festival wrap.
+                        </p>
+
+                        <!-- Deliverable Highlights -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-olive-700/60 font-mono text-xs text-gray-300">
+                            <div class="p-3 bg-olive-950/40 rounded-xl border border-olive-800">
+                                <span class="block text-brand-pastelBlue font-bold text-base">12K+</span>
+                                <span class="text-gray-400">Raw Frames</span>
+                            </div>
+                            <div class="p-3 bg-olive-950/40 rounded-xl border border-olive-800">
+                                <span class="block text-brand-yellow font-bold text-base">8</span>
+                                <span class="text-gray-400">Recap Reels</span>
+                            </div>
+                            <div class="p-3 bg-olive-950/40 rounded-xl border border-olive-800">
+                                <span class="block text-emerald-400 font-bold text-base">4K HDR</span>
+                                <span class="text-gray-400">Master Cut</span>
+                            </div>
+                            <div class="p-3 bg-olive-950/40 rounded-xl border border-olive-800">
+                                <span class="block text-purple-400 font-bold text-base">2.4M</span>
+                                <span class="text-gray-400">Organic Reach</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Project Gallery Visual -->
+                    <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+                        <div class="rounded-xl overflow-hidden h-40 bg-olive-800 border border-olive-700 cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80', 'Festival Mainstage')">
+                            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80" alt="Festival Stage" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="rounded-xl overflow-hidden h-40 bg-olive-800 border border-olive-700 cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80', 'Crowd Vibrancy')">
+                            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=600&q=80" alt="Crowd Energy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="col-span-2 rounded-xl overflow-hidden h-48 bg-olive-800 border border-olive-700 relative cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1200&q=80', 'Live DJ Arena Performance')">
+                            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80" alt="DJ Perform" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-olive-950/90 via-transparent to-transparent flex items-end p-4">
+                                <span class="text-xs font-mono text-gray-200"><i class="fa-solid fa-location-dot text-brand-yellow mr-1"></i> Arena Mainstage • Live Stream Crew</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY ME SECTION -->
+    <section id="whyme" class="py-24 bg-olive-950 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="text-brand-yellow font-autography text-3xl font-bold">The Difference</span>
+                <h2 class="text-3xl sm:text-5xl font-syne font-bold text-white">Why Choose Roshan?</h2>
+                <div class="w-20 h-1 bg-brand-yellow mx-auto rounded-full"></div>
+                <p class="text-gray-400 text-sm sm:text-base">
+                    Combining speed, artistic vision, and industry-standard workflows to deliver stress-free, exceptional outcomes.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="glass-card p-8 rounded-2xl border border-olive-700/60 text-center space-y-4">
+                    <div class="w-16 h-16 rounded-2xl bg-brand-yellow/15 text-brand-yellow flex items-center justify-center text-2xl mx-auto">
+                        <i class="fa-solid fa-bolt-lightning"></i>
+                    </div>
+                    <h3 class="text-xl font-syne font-bold text-white">Smooth &amp; Rapid Workflow</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Structured pre-production shotlists, real-time client preview monitors on set, and rapid post-turnarounds without compromising quality.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="glass-card p-8 rounded-2xl border border-olive-700/60 text-center space-y-4">
+                    <div class="w-16 h-16 rounded-2xl bg-brand-pastelBlue/15 text-brand-pastelBlue flex items-center justify-center text-2xl mx-auto">
+                        <i class="fa-solid fa-film"></i>
+                    </div>
+                    <h3 class="text-xl font-syne font-bold text-white">Cinema Grade Equipment</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Equipped with RED &amp; Sony Cinema line cameras, prime anamorphic lenses, wireless transmission systems, and professional lighting rigs.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="glass-card p-8 rounded-2xl border border-olive-700/60 text-center space-y-4">
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-400/15 text-emerald-400 flex items-center justify-center text-2xl mx-auto">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <h3 class="text-xl font-syne font-bold text-white">Transparent Communication</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Clear milestone tracking from storyboard approval to final master delivery. No hidden fees or unexpected delays.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPOTLIGHT / POPULAR PROJECTS SECTION -->
+    <section id="popular" class="py-24 bg-olive-900/40 border-t border-b border-olive-800/80 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="text-brand-yellow font-autography text-3xl font-bold">Hall of Fame</span>
+                <h2 class="text-3xl sm:text-5xl font-syne font-bold text-white">Popular Projects</h2>
+                <div class="w-20 h-1 bg-brand-yellow mx-auto rounded-full"></div>
+                <p class="text-gray-400 text-sm sm:text-base">
+                    A collection of our most celebrated visual stories and award-winning campaign videos.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Spotlight 1 -->
+                <div class="glass-card rounded-2xl overflow-hidden group border border-olive-700/60">
+                    <div class="relative h-64 sm:h-72 overflow-hidden cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80', 'Neon Echoes Music Video')">
+                        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1000&q=80" alt="Neon Symphony" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-olive-950 via-olive-950/20 to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-brand-yellow text-olive-950 text-xs font-bold font-mono">
+                            BEST MUSIC VIDEO 2024
+                        </span>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-olive-950/40">
+                            <span class="w-16 h-16 rounded-full bg-brand-yellow/90 text-olive-950 flex items-center justify-center text-xl shadow-xl">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <h3 class="text-2xl font-syne font-bold text-white group-hover:text-brand-yellow transition-colors">"Neon Echoes" Music Video</h3>
+                        <p class="text-gray-400 text-sm">Director &amp; Colorist • Shot in Tokyo on RED V-Raptor anamorphic setup.</p>
+                    </div>
+                </div>
+
+                <!-- Spotlight 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden group border border-olive-700/60">
+                    <div class="relative h-64 sm:h-72 overflow-hidden cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1200&q=80', 'Vogue Horizon Commercial')">
+                        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1000&q=80" alt="Luxury Fashion Film" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-olive-950 via-olive-950/20 to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-brand-pastelBlue text-olive-950 text-xs font-bold font-mono">
+                            FASHION WEEK SPOTLIGHT
+                        </span>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-olive-950/40">
+                            <span class="w-16 h-16 rounded-full bg-brand-pastelBlue/90 text-olive-950 flex items-center justify-center text-xl shadow-xl">
+                                <i class="fa-solid fa-play ml-1"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <h3 class="text-2xl font-syne font-bold text-white group-hover:text-brand-pastelBlue transition-colors">"Vogue Horizon" Commercial</h3>
+                        <p class="text-gray-400 text-sm">Creative Director • High-fashion campaign blend with generative AI elements.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section id="testimonials" class="py-24 bg-olive-950 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="text-brand-yellow font-autography text-3xl font-bold">Client Reviews</span>
+                <h2 class="text-3xl sm:text-5xl font-syne font-bold text-white">What Creators Say</h2>
+                <div class="w-20 h-1 bg-brand-yellow mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-card p-8 rounded-2xl space-y-4 border border-olive-700/60">
+                    <div class="text-brand-yellow text-sm flex gap-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm italic">"Roshan brought an incredible cinematic vision to our music video. His lighting setup and color grading made our low budget look like a major studio motion picture."</p>
+                    <div>
+                        <div class="font-syne font-bold text-white text-base">Aarav Mehta</div>
+                        <div class="text-xs text-brand-pastelBlue font-mono">Indie Recording Artist</div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl space-y-4 border border-olive-700/60">
+                    <div class="text-brand-yellow text-sm flex gap-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm italic">"The speed of delivery for our multi-day event was unmatched. We had 4K recap reels ready before sunrise each day!"</p>
+                    <div>
+                        <div class="font-syne font-bold text-white text-base">Sophia Chen</div>
+                        <div class="text-xs text-brand-pastelBlue font-mono">Lead Event Producer</div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl space-y-4 border border-olive-700/60">
+                    <div class="text-brand-yellow text-sm flex gap-1">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm italic">"Combining traditional camera work with AI background enhancements was a game changer for our fashion lookbook!"</p>
+                    <div>
+                        <div class="font-syne font-bold text-white text-base">Vikramaditya Roy</div>
+                        <div class="text-xs text-brand-pastelBlue font-mono">Fashion Label Founder</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOCUMENTATION SECTION -->
+    <section id="docs" class="py-24 bg-olive-900/50 border-t border-olive-800/80 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+                <span class="text-brand-yellow font-autography text-3xl font-bold">Standard Guidelines</span>
+                <h2 class="text-3xl sm:text-5xl font-syne font-bold text-white">Production Workflow Docs</h2>
+                <div class="w-20 h-1 bg-brand-yellow mx-auto rounded-full"></div>
+            </div>
+
+            <div class="glass-card p-8 sm:p-12 rounded-3xl max-w-4xl mx-auto space-y-6">
+                <h3 class="text-2xl font-syne font-bold text-white text-center">4-Step Studio Execution Process</h3>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                    <div class="p-4 rounded-xl bg-olive-950/60 border border-olive-800 space-y-2">
+                        <div class="text-brand-yellow font-mono text-xs font-bold">STEP 01 • PRE-PRODUCTION</div>
+                        <div class="text-white font-bold text-base">Concept &amp; Moodboarding</div>
+                        <p class="text-gray-400 text-xs">Shotlist approval, gear selection, location scouting, and storyboarding.</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-olive-950/60 border border-olive-800 space-y-2">
+                        <div class="text-brand-pastelBlue font-mono text-xs font-bold">STEP 02 • PRODUCTION</div>
+                        <div class="text-white font-bold text-base">Principal Photography</div>
+                        <p class="text-gray-400 text-xs">High-bitrate cinema capture, professional lighting, and audio recording.</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-olive-950/60 border border-olive-800 space-y-2">
+                        <div class="text-brand-yellow font-mono text-xs font-bold">STEP 03 • POST-PRODUCTION</div>
+                        <div class="text-white font-bold text-base">Editing &amp; Color Grading</div>
+                        <p class="text-gray-400 text-xs">Assembly edit, DaVinci Resolve grading, sound mixing, and visual FX.</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-olive-950/60 border border-olive-800 space-y-2">
+                        <div class="text-brand-pastelBlue font-mono text-xs font-bold">STEP 04 • DELIVERY</div>
+                        <div class="text-white font-bold text-base">Master Export</div>
+                        <p class="text-gray-400 text-xs">ProRes / H.265 high-res master exports, social aspect ratio cuts, and backup archives.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER & CONTACT SECTION -->
+    <footer id="contact" class="py-16 bg-olive-950 border-t border-olive-800 text-center relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <h2 class="text-3xl sm:text-5xl font-syne font-bold text-white">Let's Create Together</h2>
+            <p class="text-gray-400 max-w-md mx-auto text-sm">Have a vision or upcoming project? Reach out to collaborate on high-art visuals.</p>
+            
+            <div class="flex justify-center items-center gap-6">
+                <button onclick="openBookingModal()" class="bg-brand-yellow text-olive-950 font-bold px-8 py-3.5 rounded-full hover:bg-yellow-400 shadow-lg shadow-brand-yellow/20 transition-all text-sm cursor-pointer">
+                    <i class="fa-solid fa-calendar-check mr-2"></i>Book Consultation
+                </button>
+            </div>
+
+            <div class="flex justify-center items-center gap-6 text-2xl text-gray-300 pt-4">
+                <a href="https://www.instagram.com/roshanrajphotography?igsi=MXhmdnQ3MjFvbGEycw%3D%3D" target="_blank" rel="noopener noreferrer" class="hover:text-brand-yellow transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="hover:text-brand-yellow transition-colors" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="#" class="hover:text-brand-yellow transition-colors" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="mailto:ride2frames@gmail.com" class="hover:text-brand-yellow transition-colors" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+
+            <div class="text-xs text-gray-500 font-mono pt-8 border-t border-olive-900">
+                &copy; 2026 ROSHAN CREATIVE STUDIO. ALL RIGHTS RESERVED.
+            </div>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX PREVIEW MODAL -->
+    <div id="lightbox" class="fixed inset-0 z-50 bg-black/90 hidden items-center justify-center p-4 backdrop-blur-md transition-all">
+        <button id="closeLightbox" class="absolute top-6 right-6 text-3xl text-white hover:text-brand-yellow transition-colors cursor-pointer" aria-label="Close Lightbox">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="max-w-4xl max-h-[85vh] w-full flex flex-col items-center justify-center space-y-3">
+            <img id="lightboxImg" src="" alt="Enlarged view" class="max-w-full max-h-[75vh] rounded-2xl object-contain border border-olive-700 shadow-2xl">
+            <div id="lightboxCaption" class="text-brand-yellow font-syne text-lg font-bold text-center"></div>
+        </div>
+    </div>
+
+    <!-- BOOKING / INQUIRY MODAL -->
+    <div id="bookingModal" class="fixed inset-0 z-50 bg-black/80 hidden items-center justify-center p-4 backdrop-blur-md">
+        <div class="glass-card max-w-lg w-full rounded-3xl p-6 sm:p-8 border border-olive-700 shadow-2xl relative space-y-6">
+            <button onclick="closeBookingModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white text-xl cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="space-y-1">
+                <span class="text-brand-yellow font-mono text-xs font-bold uppercase">Start a Project</span>
+                <h3 class="text-2xl font-syne font-bold text-white">Let's Work Together</h3>
+                <p class="text-xs text-gray-400">Fill out your project details and we'll reply within 24 hours.</p>
+            </div>
+
+            <form id="inquiryForm" onsubmit="handleFormSubmit(event)" class="space-y-4 text-xs">
+                <div>
+                    <label class="block text-gray-300 font-medium mb-1">Your Name</label>
+                    <input type="text" required placeholder="Jane Doe" class="w-full bg-olive-950 border border-olive-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-brand-yellow">
+                </div>
+                <div>
+                    <label class="block text-gray-300 font-medium mb-1">Email Address</label>
+                    <input type="email" required placeholder="jane@example.com" class="w-full bg-olive-950 border border-olive-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-brand-yellow">
+                </div>
+                <div>
+                    <label class="block text-gray-300 font-medium mb-1">Service Required</label>
+                    <select class="w-full bg-olive-950 border border-olive-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-brand-yellow">
+                        <option>Cinematic Photography</option>
+                        <option>8K Video Direction</option>
+                        <option>Generative AI Visuals</option>
+                        <option>Full Creative Direction</option>
+                        <option>Event Live Broadcast</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-gray-300 font-medium mb-1">Project Details</label>
+                    <textarea rows="3" required placeholder="Tell us about your timeline, location, and vision..." class="w-full bg-olive-950 border border-olive-700 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-brand-yellow"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-brand-yellow text-olive-950 font-bold py-3 rounded-xl hover:bg-yellow-400 transition-colors shadow-lg cursor-pointer text-sm">
+                    Submit Inquiry <i class="fa-solid fa-paper-plane ml-1"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-olive-800 border border-brand-yellow text-white px-5 py-3 rounded-2xl shadow-2xl hidden items-center gap-3 z-50">
+        <i class="fa-solid fa-circle-check text-brand-yellow text-lg"></i>
+        <span id="toastMessage" class="text-xs font-medium">Inquiry sent successfully!</span>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // 1. Mobile Navigation Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+            menuIcon.className = 'fa-solid fa-bars-staggered';
+        }
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.className = 'fa-solid fa-bars-staggered';
+            } else {
+                menuIcon.className = 'fa-solid fa-xmark';
+            }
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // 2. Typewriter Effect
+        const roles = ["Photographer", "Cinematographer", "AI Visual Artist", "Creative Director", "Colorist"];
+        let roleIdx = 0;
+        let charIdx = 0;
+        let isDeleting = false;
+        const typewriterEl = document.getElementById('typewriter');
+
+        function typeEffect() {
+            const currentRole = roles[roleIdx];
+            if (isDeleting) {
+                typewriterEl.textContent = currentRole.substring(0, charIdx - 1);
+                charIdx--;
+            } else {
+                typewriterEl.textContent = currentRole.substring(0, charIdx + 1);
+                charIdx++;
+            }
+
+            let typeSpeed = isDeleting ? 60 : 120;
+
+            if (!isDeleting && charIdx === currentRole.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIdx === 0) {
+                isDeleting = false;
+                roleIdx = (roleIdx + 1) % roles.length;
+                typeSpeed = 400;
+            }
+
+            setTimeout(typeEffect, typeSpeed);
+        }
+
+        document.addEventListener('DOMContentLoaded', typeEffect);
+
+        // 3. Portfolio Data (Expanded Archive)
+        const portfolioData = [
+            { id: 1, title: "Neon Noir Fashion", category: "photos", type: "Photo", img: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80" },
+            { id: 2, title: "Cybernetic Horizon", category: "ai", type: "AI Content", img: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80" },
+            { id: 3, title: "Midnight Symphony", category: "videos", type: "Video", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" },
+            { id: 4, title: "Golden Hour Portrait", category: "photos", type: "Photo", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" },
+            { id: 5, title: "Synthetic Dreamscape", category: "ai", type: "AI Content", img: "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=800&q=80" },
+            { id: 6, title: "High-Speed Car Commercial", category: "videos", type: "Video", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80" },
+            { id: 7, title: "Architectural Symmetry", category: "photos", type: "Photo", img: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" },
+            { id: 8, title: "Futuristic Avatar", category: "ai", type: "AI Content", img: "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?auto=format&fit=crop&w=800&q=80" },
+            { id: 9, title: "Acoustic Stage Live", category: "videos", type: "Video", img: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80" },
+            { id: 10, title: "Minimalist Editorial", category: "photos", type: "Photo", img: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80" },
+            { id: 11, title: "Astral Nebula Vision", category: "ai", type: "AI Content", img: "https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=800&q=80" },
+            { id: 12, title: "Underground Dance Film", category: "videos", type: "Video", img: "https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=800&q=80" }
+        ];
+
+        let showAllArchive = false;
+        let currentFilter = 'all';
+
+        const portfolioGrid = document.getElementById('portfolio-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const seeMoreBtn = document.getElementById('seeMoreBtn');
+        const seeMoreText = document.getElementById('seeMoreText');
+        const seeMoreIcon = document.getElementById('seeMoreIcon');
+
+        function renderPortfolio() {
+            portfolioGrid.innerHTML = '';
+            let filteredItems = currentFilter === 'all' ? portfolioData : portfolioData.filter(item => item.category === currentFilter);
+            
+            // Limit items to 6 initially unless showAllArchive is toggled
+            const itemsToDisplay = showAllArchive ? filteredItems : filteredItems.slice(0, 6);
+
+            itemsToDisplay.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "glass-card rounded-2xl overflow-hidden group cursor-pointer border border-olive-700/60 transform transition-all duration-300 hover:-translate-y-1";
+                card.onclick = () => openLightbox(item.img, item.title);
+
+                card.innerHTML = `
+                    <div class="relative h-64 overflow-hidden bg-olive-900">
+                        <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-olive-950/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                            <span class="text-xs font-mono text-brand-yellow"><i class="fa-solid fa-expand mr-1"></i> Inspect Artwork</span>
+                        </div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-olive-950/80 backdrop-blur-md text-brand-yellow font-mono text-[10px] border border-olive-700">
+                            ${item.type}
+                        </span>
+                    </div>
+                    <div class="p-4 flex items-center justify-between">
+                        <h4 class="font-syne font-bold text-white text-base">${item.title}</h4>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-gray-400 group-hover:text-brand-yellow transition-colors text-xs"></i>
+                    </div>
+                `;
+                portfolioGrid.appendChild(card);
+            });
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-brand-yellow', 'text-olive-950', 'active', 'shadow-md');
+                    b.classList.add('text-gray-300', 'hover:text-white', 'hover:bg-olive-800');
+                });
+                btn.classList.add('bg-brand-yellow', 'text-olive-950', 'active', 'shadow-md');
+                btn.classList.remove('text-gray-300', 'hover:text-white', 'hover:bg-olive-800');
+                
+                currentFilter = btn.getAttribute('data-filter');
+                renderPortfolio();
+            });
+        });
+
+        seeMoreBtn.addEventListener('click', () => {
+            showAllArchive = !showAllArchive;
+            if (showAllArchive) {
+                seeMoreText.textContent = "Show Less";
+                seeMoreIcon.className = "fa-solid fa-arrow-up text-brand-yellow";
+            } else {
+                seeMoreText.textContent = "Load Full Archive";
+                seeMoreIcon.className = "fa-solid fa-arrow-down text-brand-yellow";
+            }
+            renderPortfolio();
+        });
+
+        // Initialize Portfolio Grid
+        renderPortfolio();
+
+        // 4. Lightbox Modal Handling
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const closeLightbox = document.getElementById('closeLightbox');
+
+        function openLightbox(src, title = '') {
+            lightboxImg.src = src;
+            lightboxCaption.textContent = title;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+        }
+
+        closeLightbox.addEventListener('click', () => {
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+        });
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.add('hidden');
+                lightbox.classList.remove('flex');
+            }
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                lightbox.classList.add('hidden');
+                lightbox.classList.remove('flex');
+                closeBookingModal();
+            }
+        });
+
+        // 5. Booking Modal & Toast Handling
+        const bookingModal = document.getElementById('bookingModal');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+
+        function openBookingModal() {
+            bookingModal.classList.remove('hidden');
+            bookingModal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            bookingModal.classList.add('hidden');
+            bookingModal.classList.remove('flex');
+        }
+
+        function showToast(msg) {
+            toastMessage.textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3500);
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            closeBookingModal();
+            showToast("Inquiry submitted! We'll reach out within 24 hours.");
+            e.target.reset();
+        }
+
+        function downloadDeck() {
+            showToast("Downloading Studio Deck & Rate Card PDF...");
+        }
+
+        // 6. Navigation Scroll Spy
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
