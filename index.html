@@ -38,6 +38,7 @@
                             gold: '#EAB308',
                             pastelBlue: '#7DD3FC',
                             softBlue: '#93C5FD',
+                            whatsapp: '#25D366'
                         }
                     },
                     fontFamily: {
@@ -121,7 +122,6 @@
 </head>
 <body class="bg-olive-950 text-white font-poppins antialiased selection:bg-brand-yellow selection:text-olive-950 overflow-x-hidden">
 
-    <!-- TOP NAVIGATION BAR -->
     <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 glass-card bg-olive-950/90 border-b border-olive-700/40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <!-- Brand Name -->
@@ -173,7 +173,6 @@
         </div>
     </header>
 
-    <!-- HERO SECTION -->
     <section id="hero" class="relative min-h-screen pt-28 pb-16 flex items-center justify-center overflow-hidden bg-gradient-to-b from-olive-950 via-olive-900 to-olive-950">
         <!-- Ambient Glowing Background Orbs -->
         <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-yellow/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -206,7 +205,7 @@
                     </div>
 
                     <!-- Typewriter Title -->
-                    <h1 class="text-4xl sm:text-6xl xl:text-7xl font-syne font-extrabold tracking-tight text-white leading-tight min-h-[120px] sm:min-h-[140px] flex flex-col justify-center items-center">
+                    <h1 class="text-2xl sm:text-4xl xl:text-5xl font-syne font-extrabold tracking-tight text-white leading-tight min-h-[90px] sm:min-h-[110px] flex flex-col justify-center items-center">
                         <div>Hello, <span class="text-gray-300 font-light">I'm</span></div>
                         <div class="mt-2">
                             <span id="typewriter" class="text-brand-yellow text-glow-yellow font-syne border-b-4 border-brand-yellow inline-block"></span><span class="cursor-blink">&nbsp;</span>
@@ -214,12 +213,12 @@
                     </h1>
 
                     <!-- Tagline Line -->
-                    <p class="text-brand-yellow/90 font-autography text-3xl sm:text-4xl tracking-wide max-w-2xl mx-auto">
+                    <p class="text-brand-yellow/90 font-autography text-2xl sm:text-3xl tracking-wide max-w-2xl mx-auto">
                         "Transforming raw emotions into high-art cinematic experiences."
                     </p>
 
                     <!-- Description Paragraph -->
-                    <p class="text-gray-300 text-sm sm:text-base md:text-lg max-w-2xl mx-auto font-light leading-relaxed">
+                    <p class="text-gray-300 text-xs sm:text-base max-w-2xl mx-auto font-light leading-relaxed">
                         Crafting extraordinary visual stories with cutting-edge equipment, 8K cinema gear, and generative AI visual wizardry. Specialized in high-fashion shoots, luxury events, and music video direction.
                     </p>
 
@@ -228,8 +227,8 @@
                         <a href="#portfolio" class="bg-brand-yellow text-olive-950 font-bold px-8 py-3.5 rounded-full hover:bg-yellow-400 shadow-lg shadow-brand-yellow/20 transition-all transform hover:-translate-y-1 text-sm sm:text-base">
                             <i class="fa-solid fa-clapperboard mr-2"></i>Explore My Work
                         </a>
-                        <button onclick="downloadDeck()" class="bg-olive-800/90 hover:bg-olive-700 text-white font-medium px-7 py-3.5 rounded-full transition-all border border-olive-600/60 flex items-center gap-2 text-sm sm:text-base cursor-pointer">
-                            <i class="fa-solid fa-file-pdf text-brand-pastelBlue"></i>
+                        <button onclick="downloadDeck()" class="bg-brand-yellow hover:bg-yellow-400 text-olive-950 font-bold px-7 py-3.5 rounded-full transition-all shadow-lg shadow-brand-yellow/20 flex items-center gap-2 text-sm sm:text-base cursor-pointer transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-file-pdf text-olive-950"></i>
                             <span>Download Studio Deck</span>
                         </button>
                     </div>
@@ -257,7 +256,6 @@
         </div>
     </section>
 
-    <!-- OUR SPECIALITY SECTION -->
     <section id="speciality" class="py-24 bg-olive-900/50 border-t border-b border-olive-800/60 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
@@ -339,7 +337,6 @@
         </div>
     </section>
 
-    <!-- PORTFOLIO SECTION -->
     <section id="portfolio" class="py-24 bg-olive-950 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
@@ -376,21 +373,20 @@
 
             <!-- See More Toggle Button -->
             <div class="text-center mt-12">
-                <button id="seeMoreBtn" class="bg-olive-900 hover:bg-olive-800 text-white border border-olive-700 font-medium px-8 py-3 rounded-full transition-all inline-flex items-center gap-2 text-sm shadow-lg cursor-pointer">
+                <button id="seeMoreBtn" class="bg-brand-yellow hover:bg-yellow-400 text-olive-950 font-bold px-8 py-3 rounded-full transition-all inline-flex items-center gap-2 text-sm shadow-lg shadow-brand-yellow/20 cursor-pointer transform hover:-translate-y-0.5">
                     <span id="seeMoreText">Load Full Archive</span>
-                    <i class="fa-solid fa-arrow-down text-brand-yellow" id="seeMoreIcon"></i>
+                    <i class="fa-solid fa-arrow-down text-olive-950" id="seeMoreIcon"></i>
                 </button>
             </div>
         </div>
     </section>
 
-    <!-- OUR PROJECTS SECTION (Event Case Study) -->
     <section id="projects" class="py-24 bg-olive-900/60 border-t border-b border-olive-800/80 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
-                <span class="text-brand-pastelBlue font-autography text-3xl font-bold">Case Study</span>
+                <span class="text-brand-yellow font-autography text-3xl font-bold">Case Study</span>
                 <h2 class="text-3xl sm:text-5xl font-syne font-bold text-white">Featured Production Project</h2>
-                <div class="w-20 h-1 bg-brand-pastelBlue mx-auto rounded-full"></div>
+                <div class="w-20 h-1 bg-brand-yellow mx-auto rounded-full"></div>
                 <p class="text-gray-400 text-sm sm:text-base">
                     Comprehensive breakdown of a flagship multi-day music &amp; fashion event coverage.
                 </p>
@@ -452,7 +448,6 @@
         </div>
     </section>
 
-    <!-- WHY ME SECTION -->
     <section id="whyme" class="py-24 bg-olive-950 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
@@ -501,7 +496,6 @@
         </div>
     </section>
 
-    <!-- SPOTLIGHT / POPULAR PROJECTS SECTION -->
     <section id="popular" class="py-24 bg-olive-900/40 border-t border-b border-olive-800/80 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
@@ -557,7 +551,6 @@
         </div>
     </section>
 
-    <!-- TESTIMONIALS SECTION -->
     <section id="testimonials" class="py-24 bg-olive-950 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
@@ -603,7 +596,6 @@
         </div>
     </section>
 
-    <!-- DOCUMENTATION SECTION -->
     <section id="docs" class="py-24 bg-olive-900/50 border-t border-olive-800/80 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
@@ -644,23 +636,38 @@
         </div>
     </section>
 
-    <!-- FOOTER & CONTACT SECTION -->
     <footer id="contact" class="py-16 bg-olive-950 border-t border-olive-800 text-center relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <h2 class="text-3xl sm:text-5xl font-syne font-bold text-white">Let's Create Together</h2>
             <p class="text-gray-400 max-w-md mx-auto text-sm">Have a vision or upcoming project? Reach out to collaborate on high-art visuals.</p>
             
             <div class="flex justify-center items-center gap-6">
-                <button onclick="openBookingModal()" class="bg-brand-yellow text-olive-950 font-bold px-8 py-3.5 rounded-full hover:bg-yellow-400 shadow-lg shadow-brand-yellow/20 transition-all text-sm cursor-pointer">
+                <button onclick="openBookingModal()" class="bg-brand-yellow text-olive-950 font-bold px-8 py-3.5 rounded-full hover:bg-yellow-400 shadow-lg shadow-brand-yellow/20 transition-all text-sm cursor-pointer transform hover:-translate-y-0.5">
                     <i class="fa-solid fa-calendar-check mr-2"></i>Book Consultation
                 </button>
             </div>
 
-            <div class="flex justify-center items-center gap-6 text-2xl text-gray-300 pt-4">
-                <a href="https://www.instagram.com/roshanrajphotography?igsi=MXhmdnQ3MjFvbGEycw%3D%3D" target="_blank" rel="noopener noreferrer" class="hover:text-brand-yellow transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="#" class="hover:text-brand-yellow transition-colors" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                <a href="#" class="hover:text-brand-yellow transition-colors" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="mailto:ride2frames@gmail.com" class="hover:text-brand-yellow transition-colors" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            <!-- Social Media & Contact Links Bar -->
+            <div class="flex justify-center items-center gap-8 text-2xl text-gray-300 pt-6">
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/roshanrajphotography?igsi=MXhmdnQ3MjFvbGEycw%3D%3D" target="_blank" rel="noopener noreferrer" class="hover:text-brand-yellow transition-all transform hover:scale-125 p-2" aria-label="Instagram" title="Follow on Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <!-- YouTube -->
+                <a href="#" class="hover:text-brand-yellow transition-all transform hover:scale-125 p-2" aria-label="YouTube" title="Watch on YouTube">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+
+                <!-- WhatsApp (Direct Chat Link) -->
+                <a href="https://api.whatsapp.com/message/265TE4WTJW2EB1?autoload=1&app_absent=0" target="_blank" rel="noopener noreferrer" class="hover:text-brand-whatsapp transition-all transform hover:scale-125 p-2" aria-label="WhatsApp" title="Chat on WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+
+                <!-- Email (Direct Mailto Link) -->
+                <a href="mailto:ride2frames@gmail.com?subject=Inquiry%20for%20Roshan%20Creative%20Studio" class="hover:text-brand-yellow transition-all transform hover:scale-125 p-2" aria-label="Email Roshan" title="Send email to ride2frames@gmail.com">
+                    <i class="fa-solid fa-envelope"></i>
+                </a>
             </div>
 
             <div class="text-xs text-gray-500 font-mono pt-8 border-t border-olive-900">
@@ -729,7 +736,6 @@
         <span id="toastMessage" class="text-xs font-medium">Inquiry sent successfully!</span>
     </div>
 
-    <!-- JAVASCRIPT LOGIC -->
     <script>
         // 1. Mobile Navigation Menu Toggle
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
@@ -861,10 +867,10 @@
             showAllArchive = !showAllArchive;
             if (showAllArchive) {
                 seeMoreText.textContent = "Show Less";
-                seeMoreIcon.className = "fa-solid fa-arrow-up text-brand-yellow";
+                seeMoreIcon.className = "fa-solid fa-arrow-up text-olive-950";
             } else {
                 seeMoreText.textContent = "Load Full Archive";
-                seeMoreIcon.className = "fa-solid fa-arrow-down text-brand-yellow";
+                seeMoreIcon.className = "fa-solid fa-arrow-down text-olive-950";
             }
             renderPortfolio();
         });
